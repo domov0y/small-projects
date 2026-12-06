@@ -16,24 +16,3 @@
 - `systemd/nvidia-pstated.service` — локальный unit-файл проекта. Редактируйте его под свою конфигурацию.
 
 ## Установка
-
-```bash
-apt install git
-git clone https://github.com/ВАШ-АККАУНТ/debian13-install-llama-assistant.git
-cd debian13-install-llama-assistant
-chmod +x install/*.sh
-
-./install/01-base.sh
-./install/02-user-sudo.sh
-```
-
-После настройки пользователя и перезагрузки:
-
-```bash
-./install/03-nvidia-driver.sh
-./install/04-cuda.sh
-./install/05-nvidia-pstated.sh
-./install/06-llama-cpp.sh
-```
-
-Скрипты драйвера и llama.cpp пока пустые и ничего не устанавливают.
