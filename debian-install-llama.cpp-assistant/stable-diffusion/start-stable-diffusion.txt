@@ -1,0 +1,10 @@
+sd-server \
+  --diffusion-model ~/models/qwen_image_2.1-Q8_0.gguf \
+  --vae ~/models/qwen_image_2.1_vae_bf16.safetensors \
+  --llm ~/models/Qwen3VL-8B-Instruct-Q4_K_M.gguf \
+  --llm_vision ~/models/mmproj-Qwen3VL-8B-Instruct-F16.gguf \
+  --lora-model-dir ~/models/lora \
+  --hires-upscalers-dir ~/models/upscalers \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

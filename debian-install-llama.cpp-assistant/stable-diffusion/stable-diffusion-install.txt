@@ -1,0 +1,11 @@
+git clone --recursive https://github.com/leejet/stable-diffusion.cpp
+cd stable-diffusion.cpp
+
+git submodule update --init --recursive
+
+mkdir build && cd build
+cmake ..
+cmake --build . --config Release -j40
+
+cd build/bin
+sudo cp * /usr/local/bin/

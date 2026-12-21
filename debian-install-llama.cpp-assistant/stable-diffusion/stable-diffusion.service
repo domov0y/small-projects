@@ -1,0 +1,27 @@
+[Unit]
+Description=PolyStrata Qwen4 Inference Server
+After=nvidia-pstated.service
+Requires=nvidia-pstated.service
+
+[Service]
+Type=simple
+
+User=domov0y
+Group=domov0y
+
+WorkingDirectory=/home/domov0y/software/
+
+ExecStart=/home/domov0y/software/start-stable-diffusion.sh
+
+Restart=on-failure
+RestartSec=10
+
+KillSignal=SIGINT
+KillMode=control-group
+TimeoutStopSec=120
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
