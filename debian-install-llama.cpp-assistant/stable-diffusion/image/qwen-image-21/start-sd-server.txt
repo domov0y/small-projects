@@ -1,0 +1,17 @@
+# recipe: qwen-image-21
+# как твой текущий start-stable-diffusion.txt
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/qwen_image_2.1-Q8_0.gguf \
+  --vae ~/models/vae/qwen_image_2.1_vae_bf16.safetensors \
+  --llm ~/models/text_encoders/Qwen3VL-8B-Instruct-Q4_K_M.gguf \
+  --llm_vision ~/models/text_encoders/mmproj-Qwen3VL-8B-Instruct-F16.gguf \
+  --lora-model-dir ~/models/lora \
+  --hires-upscalers-dir ~/models/upscalers \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860
+
+# edit: в UI reference image(s); API — ref images
+# turbo: recipe qwen-image-21-turbo + steps 8 cfg 1

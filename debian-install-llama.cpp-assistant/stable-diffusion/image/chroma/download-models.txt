@@ -1,0 +1,15 @@
+# Chroma (T5 + FLUX VAE)
+# recipe: chroma
+
+cd ~/models
+mkdir -p diffusion_models vae text_encoders
+
+# GGUF chroma (имя файла проверь на HF silveroxides/Chroma-GGUF)
+wget -c https://huggingface.co/silveroxides/Chroma-GGUF/resolve/main/chroma-unlocked-v50-Q8_0.gguf \
+  -O diffusion_models/chroma-unlocked-v50-Q8_0.gguf
+
+wget -c https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/ae.safetensors \
+  -O vae/ae.safetensors
+
+wget -c https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors \
+  -O text_encoders/t5xxl_fp16.safetensors

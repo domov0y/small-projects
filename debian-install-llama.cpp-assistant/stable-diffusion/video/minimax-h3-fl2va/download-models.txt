@@ -1,0 +1,20 @@
+# MiniMax-H3 FL2VA (video + stereo audio)
+# recipe: minimax-h3-fl2va
+# slots: diffusion_model, llm, vae, audio_vae (+ optional vision/connectors)
+
+cd ~/models
+
+# diffusion GGUF
+wget -c https://huggingface.co/leejet/MiniMax-H3-GGUF/resolve/main/minimax_h3_fl2va-Q4_K_M.gguf \
+  -O diffusion_models/minimax_h3_fl2va-Q4_K_M.gguf
+
+# text encoder 32B minimax variant (тяжёлый) ИЛИ лёгкий P-H3 / ClipProj+Qwen3VL-4B
+wget -c https://huggingface.co/leejet/MiniMax-H3-GGUF/resolve/main/qwen3vl_32b_minimax_h3-Q4_K_M.gguf \
+  -O text_encoders/qwen3vl_32b_minimax_h3-Q4_K_M.gguf
+
+# video VAE + audio VAE
+wget -c https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors \
+  -O vae/minimax_h3_video_vae_fp16.safetensors
+
+wget -c https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors \
+  -O vae/minimax_h3_audio_vae_fp32.safetensors

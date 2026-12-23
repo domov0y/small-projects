@@ -1,0 +1,15 @@
+# Z-Image-Turbo (лёгкий, 4GB VRAM)
+# recipe: z-image-turbo
+# VAE = FLUX ae
+
+cd ~/models
+mkdir -p diffusion_models vae text_encoders
+
+wget -c https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q3_K.gguf \
+  -O diffusion_models/z_image_turbo-Q3_K.gguf
+
+wget -c https://huggingface.co/black-forest-labs/FLUX.1-dev/resolve/main/ae.safetensors \
+  -O vae/ae.safetensors
+
+wget -c https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
+  -O text_encoders/Qwen3-4B-Instruct-2507-Q4_K_M.gguf

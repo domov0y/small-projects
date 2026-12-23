@@ -1,0 +1,16 @@
+# recipe: wan21-t2v
+# Web UI -> Recipe: Wan 2.1 T2V, Load models, потом Generate (video)
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/wan2.1_t2v_1.3B_bf16.safetensors \
+  --vae ~/models/vae/wan_2.1_vae.safetensors \
+  --t5xxl ~/models/text_encoders/umt5_xxl_fp16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860
+
+# в UI / API:
+# video_frames: 33 / 49 / 81 (4n+1)
+# fps: 16
+# width/height кратно 16 (часто 832x480)

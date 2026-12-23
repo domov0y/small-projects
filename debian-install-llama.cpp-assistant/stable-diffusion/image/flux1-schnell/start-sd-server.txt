@@ -1,0 +1,13 @@
+# recipe: flux1-schnell
+# steps 4, cfg 1.0
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/flux1-schnell-Q8_0.gguf \
+  --vae ~/models/vae/ae.safetensors \
+  --clip_l ~/models/text_encoders/clip_l.safetensors \
+  --t5xxl ~/models/text_encoders/t5xxl_fp16.safetensors \
+  --lora-model-dir ~/models/lora \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

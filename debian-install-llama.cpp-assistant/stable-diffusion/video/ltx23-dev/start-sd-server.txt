@@ -1,0 +1,15 @@
+# recipe: ltx23-dev
+# frames: 8n+1 (33, 41, ...)  fps часто 24
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/ltx-2.3-22b-dev-UD-Q4_K_M.gguf \
+  --llm ~/models/text_encoders/gemma-3-12b-it-qat-UD-Q4_K_XL.gguf \
+  --embeddings-connectors ~/models/text_encoders/ltx-2.3-22b-dev_embeddings_connectors.safetensors \
+  --vae ~/models/vae/ltx-2.3-22b-dev_video_vae.safetensors \
+  --audio-vae ~/models/vae/ltx-2.3-22b-dev_audio_vae.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860
+
+# T2V / I2V (Start Frame) / FLF (Start+End)

@@ -1,0 +1,16 @@
+# recipe: wan22-ti2v-5b
+# FastWan preset: sampling lcm, steps 3, cfg 1, sigmas 1,0.757,0.522,0
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/FastWan2.2-TI2V-5B-FullAttn-Diffusers/transformer/diffusion_pytorch_model.safetensors \
+  --vae ~/models/vae/wan2.2_vae.safetensors \
+  --t5xxl ~/models/text_encoders/umt5_xxl_fp16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860
+
+# в UI/API для FastWan:
+# sample_method=lcm steps=3 cfg=1
+# video_frames=81 fps=16  W=832 H=480
+# T2V без init image; I2V — с Start Frame

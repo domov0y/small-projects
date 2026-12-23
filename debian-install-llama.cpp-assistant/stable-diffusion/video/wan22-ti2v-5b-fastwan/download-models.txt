@@ -1,0 +1,23 @@
+# FastWan2.2 TI2V 5B (быстрый 3-step) — удобный старт для видео
+# recipe: wan22-ti2v-5b
+# ВАЖНО: VAE другой — wan2.2_vae, не wan_2.1
+
+cd ~/models
+
+# transformer FastWan (diffusers)
+mkdir -p FastWan2.2-TI2V-5B-FullAttn-Diffusers/transformer
+wget -c https://huggingface.co/FastVideo/FastWan2.2-TI2V-5B-FullAttn-Diffusers/resolve/main/transformer/diffusion_pytorch_model.safetensors \
+  -O FastWan2.2-TI2V-5B-FullAttn-Diffusers/transformer/diffusion_pytorch_model.safetensors
+
+# Wan 2.2 VAE (только для TI2V 5B)
+wget -c https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors \
+  -O vae/wan2.2_vae.safetensors
+
+# UMT5
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp16.safetensors \
+  -O text_encoders/umt5_xxl_fp16.safetensors
+
+# опционально quant в GGUF (через sd-cli -M convert --type q8_0)
+# ./bin/sd-cli -M convert \
+#   --diffusion-model ~/models/FastWan2.2-TI2V-5B-FullAttn-Diffusers/transformer/diffusion_pytorch_model.safetensors \
+#   --type q8_0 -o ~/models/diffusion_models/fastwan_ti2v_5b_q8_0.gguf

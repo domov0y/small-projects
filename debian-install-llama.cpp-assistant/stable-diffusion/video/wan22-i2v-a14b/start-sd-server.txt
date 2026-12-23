@@ -1,0 +1,12 @@
+# recipe: wan22-i2v
+# Start Frame обязателен
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/Wan2.2-I2V-A14B-LowNoise-Q8_0.gguf \
+  --high-noise-diffusion-model ~/models/diffusion_models/Wan2.2-I2V-A14B-HighNoise-Q8_0.gguf \
+  --vae ~/models/vae/wan_2.1_vae.safetensors \
+  --t5xxl ~/models/text_encoders/umt5_xxl_fp16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

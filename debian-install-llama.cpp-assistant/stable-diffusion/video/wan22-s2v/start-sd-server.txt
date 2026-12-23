@@ -1,0 +1,13 @@
+# recipe: wan22-s2v
+# нужен reference image (лицо) + audio track
+# S2V всегда 16 fps
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/Wan2.2-S2V-14B-Q8_0.gguf \
+  --vae ~/models/vae/wan_2.1_vae.safetensors \
+  --t5xxl ~/models/text_encoders/umt5_xxl_fp16.safetensors \
+  --audio-encoder ~/models/audio_encoders/wav2vec2_large_english_fp16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

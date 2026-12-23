@@ -1,0 +1,12 @@
+# recipe: ltx25-dev
+# без embeddings_connectors (proj уже внутри llm)
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/ltx-2.5-PLACEHOLDER.safetensors \
+  --llm ~/models/text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors \
+  --vae ~/models/vae/ltx-2.5-video-vae-conv-bf16.safetensors \
+  --audio-vae ~/models/vae/ltx-2.5-audio-vae-bf16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

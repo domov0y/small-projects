@@ -1,0 +1,21 @@
+# Wan 2.1 T2V 1.3B (лёгкий старт) + общие компоненты
+# recipe: wan21-t2v
+# slots: diffusion_model, t5xxl, vae
+
+cd ~/models
+
+# diffusion (1.3B — маленький; для 14B бери city96/Wan2.1-T2V-14B-gguf)
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_bf16.safetensors \
+  -O diffusion_models/wan2.1_t2v_1.3B_bf16.safetensors
+
+# VAE (общий для почти всех Wan, кроме TI2V 5B)
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors \
+  -O vae/wan_2.1_vae.safetensors
+
+# text encoder UMT5-XXL
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp16.safetensors \
+  -O text_encoders/umt5_xxl_fp16.safetensors
+
+# опционально: GGUF quant UMT5
+# wget -c https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q8_0.gguf \
+#   -O text_encoders/umt5-xxl-encoder-Q8_0.gguf

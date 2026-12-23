@@ -1,0 +1,11 @@
+# recipe: qwen-image
+# cfg ~2.5, flow-shift 3, 1024x1024
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/qwen-image-Q8_0.gguf \
+  --vae ~/models/vae/qwen_image_vae.safetensors \
+  --llm ~/models/text_encoders/Qwen2.5-VL-7B-Instruct-Q8_0.gguf \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

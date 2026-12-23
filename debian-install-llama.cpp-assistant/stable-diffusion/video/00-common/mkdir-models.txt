@@ -1,0 +1,11 @@
+cd ~
+mkdir -p models
+mkdir -p models/diffusion_models
+mkdir -p models/vae
+mkdir -p models/text_encoders
+mkdir -p models/clip_vision
+mkdir -p models/audio_encoders
+mkdir -p models/lora
+mkdir -p models/upscalers
+mkdir -p models/latent_upscale_models
+mkdir -p output

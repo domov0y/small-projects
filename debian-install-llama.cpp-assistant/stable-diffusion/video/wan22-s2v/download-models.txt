@@ -1,0 +1,19 @@
+# Wan 2.2 S2V 14B (speech-to-video: портрет + audio)
+# recipe: wan22-s2v
+# slots: diffusion_model, t5xxl, audio_encoder, vae
+
+cd ~/models
+
+# diffusion S2V (GGUF пример — проверь актуальные имена на HF QuantStack)
+wget -c https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF/resolve/main/Wan2.2-S2V-14B-Q8_0.gguf \
+  -O diffusion_models/Wan2.2-S2V-14B-Q8_0.gguf
+
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors \
+  -O vae/wan_2.1_vae.safetensors
+
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp16.safetensors \
+  -O text_encoders/umt5_xxl_fp16.safetensors
+
+# wav2vec2 audio encoder
+wget -c https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors \
+  -O audio_encoders/wav2vec2_large_english_fp16.safetensors

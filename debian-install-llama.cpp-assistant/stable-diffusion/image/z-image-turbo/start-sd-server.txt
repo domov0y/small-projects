@@ -1,0 +1,11 @@
+# recipe: z-image-turbo
+# cfg 1.0, steps ~8
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/z_image_turbo-Q3_K.gguf \
+  --vae ~/models/vae/ae.safetensors \
+  --llm ~/models/text_encoders/Qwen3-4B-Instruct-2507-Q4_K_M.gguf \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

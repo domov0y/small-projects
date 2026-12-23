@@ -1,0 +1,11 @@
+# recipe: lingbot-video-dense
+# frames 4n+1 (33, 49, 81)
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/lingbot-video-dens-1.3b.safetensors \
+  --vae ~/models/vae/wan_2.1_vae.safetensors \
+  --llm ~/models/text_encoders/Qwen3-VL-4B-Instruct-Q4_K_M.gguf \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

@@ -1,0 +1,19 @@
+# Qwen Image 2.1  (то, что уже в корневом download-models.txt)
+# recipe: qwen-image-21
+# VAE свой — не путать с qwen_image_vae от 1.x
+
+cd ~/models
+mkdir -p diffusion_models vae text_encoders
+
+wget -c https://huggingface.co/leejet/Qwen-Image-2.1-GGUF/resolve/main/qwen_image_2.1-Q8_0.gguf \
+  -O diffusion_models/qwen_image_2.1-Q8_0.gguf
+
+wget -c https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors \
+  -O vae/qwen_image_2.1_vae_bf16.safetensors
+
+wget -c https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf \
+  -O text_encoders/Qwen3VL-8B-Instruct-Q4_K_M.gguf
+
+# для edit / vision
+wget -c https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-8B-Instruct-F16.gguf \
+  -O text_encoders/mmproj-Qwen3VL-8B-Instruct-F16.gguf

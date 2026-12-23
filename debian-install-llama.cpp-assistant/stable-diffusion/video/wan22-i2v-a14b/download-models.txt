@@ -1,0 +1,16 @@
+# Wan 2.2 I2V A14B
+# recipe: wan22-i2v
+
+cd ~/models
+
+wget -c https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/Wan2.2-I2V-A14B-LowNoise-Q8_0.gguf \
+  -O diffusion_models/Wan2.2-I2V-A14B-LowNoise-Q8_0.gguf
+
+wget -c https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/Wan2.2-I2V-A14B-HighNoise-Q8_0.gguf \
+  -O diffusion_models/Wan2.2-I2V-A14B-HighNoise-Q8_0.gguf
+
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors \
+  -O vae/wan_2.1_vae.safetensors
+
+wget -c https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp16.safetensors \
+  -O text_encoders/umt5_xxl_fp16.safetensors

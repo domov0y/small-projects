@@ -1,0 +1,11 @@
+# recipe: sdxl-checkpoint
+# 1024x1024
+
+sd-server \
+  --model-dir ~/models \
+  -m ~/models/checkpoints/sd_xl_base_1.0.safetensors \
+  --vae ~/models/vae/sdxl_vae-fp16-fix.safetensors \
+  --lora-model-dir ~/models/lora \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

@@ -1,0 +1,12 @@
+# recipe: hunyuan-video-15-t2v
+# frames 4n+1, часто 33; 1280x720
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/hunyuanvideo1.5_720p_t2v_fp16.safetensors \
+  --vae ~/models/vae/hunyuanvideo15_vae_fp16.safetensors \
+  --llm ~/models/text_encoders/qwen_2.5_vl_7b.safetensors \
+  --t5xxl ~/models/text_encoders/byt5_small_glyphxl_fp16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

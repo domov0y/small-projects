@@ -1,0 +1,11 @@
+# recipe: chroma
+# cfg ~4
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/chroma-unlocked-v50-Q8_0.gguf \
+  --vae ~/models/vae/ae.safetensors \
+  --t5xxl ~/models/text_encoders/t5xxl_fp16.safetensors \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860

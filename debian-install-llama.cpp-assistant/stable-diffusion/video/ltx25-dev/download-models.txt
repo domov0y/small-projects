@@ -1,0 +1,22 @@
+# LTX-2.5 dev
+# recipe: ltx25-dev
+# ВАЖНО: llm = gemma4-12b-with-proj-ltx-2.5 (stock Gemma 4 НЕ подходит)
+# VAE = conv variant, не diffusion decoder
+
+cd ~/models
+
+# diffusion (проверь актуальный файл на HF)
+# safetensors: https://huggingface.co/Lightricks/LTX-2.5/tree/main/diffusion_models
+# GGUF: https://huggingface.co/vantagewithai/LTX-2.5-GGUF
+
+wget -c https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors \
+  -O text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors
+
+wget -c https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-conv-bf16.safetensors \
+  -O vae/ltx-2.5-video-vae-conv-bf16.safetensors
+
+wget -c https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-audio-vae-bf16.safetensors \
+  -O vae/ltx-2.5-audio-vae-bf16.safetensors
+
+# diffusion — подставь реальный URL после проверки HF
+# wget -c ... -O diffusion_models/ltx-2.5-....safetensors

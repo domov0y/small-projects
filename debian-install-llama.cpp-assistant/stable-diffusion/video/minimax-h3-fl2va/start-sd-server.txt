@@ -1,0 +1,15 @@
+# recipe: minimax-h3-fl2va
+# frames: 17n+5 (min 5), fps 24
+# cfg часто 1.0
+
+sd-server \
+  --model-dir ~/models \
+  --diffusion-model ~/models/diffusion_models/minimax_h3_fl2va-Q4_K_M.gguf \
+  --vae ~/models/vae/minimax_h3_video_vae_fp16.safetensors \
+  --audio-vae ~/models/vae/minimax_h3_audio_vae_fp32.safetensors \
+  --llm ~/models/text_encoders/qwen3vl_32b_minimax_h3-Q4_K_M.gguf \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860
+
+# T2VA / I2VA (first frame) / FL2VA (first+last)

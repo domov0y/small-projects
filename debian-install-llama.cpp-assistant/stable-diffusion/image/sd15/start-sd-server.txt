@@ -1,0 +1,10 @@
+# recipe: sd1-checkpoint
+# 512x512, steps ~20, cfg ~7
+
+sd-server \
+  --model-dir ~/models \
+  -m ~/models/checkpoints/v1-5-pruned-emaonly.safetensors \
+  --lora-model-dir ~/models/lora \
+  --offload-to-cpu \
+  --backend cuda0 \
+  --listen-ip 0.0.0.0 --listen-port 7860
